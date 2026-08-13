@@ -5,11 +5,6 @@ import matplotlib.pyplot as plt
 import time
 
 def get_currency_history(cur_id, currency_code, start_date, end_date):
-    """
-    cur_id: внутренний код валюты в API 
-    currency_code: как называем валюту в наших данных 
-    Возвращает список словарей {'currency': ..., 'date': ..., 'rate': ...}
-    """
     url = f"https://api.nbrb.by/exrates/rates/dynamics/{cur_id}"
     params = {"startdate": start_date, "enddate": end_date}
     response = requests.get(url, params=params)
@@ -82,7 +77,7 @@ def load_dataframe(currency):
     return df
 
 def plot_rate(df):
-    plt.figure(figsize=(12, 6))  # размер картинки в дюймах (ширина, высота)
+    plt.figure(figsize=(12, 6))  
     plt.plot(df["date"], df["rate"], label="USD rate")
     plt.plot(df["date"], df["rolling_mean_30"], label="Скользящее среднее (30 дней)")
     plt.title("USD/BYN: курс и скользящее среднее (30 дней)")
@@ -133,7 +128,7 @@ if __name__ == "__main__":
     monthly_averages()
     df = load_dataframe('USD')
     plot_rate(df)
-    plot_comparison(["USD", "EUR", "RUB"])  # сравнение всех трёх
+    plot_comparison(["USD", "EUR", "RUB"]) 
     calc_correlation("USD", "EUR")
     calc_correlation("USD", "RUB")
     calc_correlation("EUR", "RUB")
